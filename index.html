@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guilherme Coelho · Desenvolvedor Front-end</title>
+  <meta name="description" content="Portfólio de Guilherme Coelho: React, TypeScript e Supabase. Case: Bunnytech, loja completa com painel administrativo." />
+  <meta property="og:title" content="Guilherme Coelho · Desenvolvedor Front-end" />
+  <meta property="og:description" content="React, TypeScript e Supabase. Veja o case Bunnytech." />
+  <meta name="theme-color" content="#070709" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070709'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%2300e5ff' text-anchor='middle'%3EGC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="nav" id="topo">
+    <div class="wrap nav__inner">
+      <a class="nav__logo" href="#topo" aria-label="Início">GC<span>.</span></a>
+      <nav aria-label="Seções">
+        <ul class="nav__links">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#case">Case</a></li>
+          <li><a href="#comandos">Comandos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="wrap hero__inner">
+        <p class="eyebrow intro" style="--d:0">Desenvolvedor front-end · React &amp; TypeScript</p>
+        <h1 id="hero-title" class="hero__title">
+          <span class="intro" style="--d:1">Guilherme Coelho.</span>
+          <span class="intro hero__accent" style="--d:2">Construo produtos web</span>
+          <span class="intro" style="--d:3">que vão para o ar.</span>
+        </h1>
+        <p class="hero__lead intro" style="--d:4">
+          React, TypeScript e Supabase. Do catálogo ao painel administrativo, com testes,
+          acessibilidade e deploy contínuo na Vercel.
+        </p>
+        <div class="hero__cta intro" style="--d:5">
+          <a class="btn btn--primary" href="#case">Ver o case Bunnytech</a>
+          <a class="btn btn--ghost" href="https://github.com/gguicoelho" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="section" id="sobre" aria-labelledby="sobre-title">
+      <div class="wrap two-col">
+        <div class="reveal">
+          <p class="eyebrow">Sobre</p>
+          <h2 id="sobre-title">Aprendo construindo coisas reais.</h2>
+          <figure class="photo">
+            <img src="foto.jpg" width="720" height="960" loading="lazy" decoding="async" alt="Guilherme de roupa preta, à noite, em frente a um prédio iluminado coberto de plantas" />
+          </figure>
+        </div>
+        <div class="reveal" style="--i:1">
+          <p>
+            Em vez de projetos de tutorial, montei uma loja de verdade: a Bunnytech. Ela tem catálogo
+            com busca e filtros, carrinho, checkout com CEP automático, acompanhamento de pedidos e um
+            painel administrativo com controle de estoque.
+          </p>
+          <p>
+            Comecei com os dados no navegador e migrei para Supabase (PostgreSQL + Auth) sem reescrever
+            as páginas, porque separei a camada de dados desde o início. É esse tipo de decisão que eu
+            gosto de tomar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section class="section section--alt" id="habilidades" aria-labelledby="hab-title">
+      <div class="wrap">
+        <p class="eyebrow reveal">Habilidades</p>
+        <h2 id="hab-title" class="reveal">O que eu uso no dia a dia</h2>
+        <div class="skills">
+          <article class="skill reveal" style="--i:0">
+            <h3>Front-end</h3>
+            <ul><li>React 18</li><li>TypeScript (strict)</li><li>Tailwind CSS</li><li>React Router</li><li>Vite</li></ul>
+          </article>
+          <article class="skill reveal" style="--i:1">
+            <h3>Dados &amp; back-end</h3>
+            <ul><li>Supabase</li><li>PostgreSQL</li><li>Supabase Auth</li><li>APIs REST (ViaCEP)</li></ul>
+          </article>
+          <article class="skill reveal" style="--i:2">
+            <h3>Qualidade</h3>
+            <ul><li>Vitest</li><li>Testing Library</li><li>Acessibilidade (ARIA, teclado)</li><li>SEO técnico</li></ul>
+          </article>
+          <article class="skill reveal" style="--i:3">
+            <h3>Fluxo de trabalho</h3>
+            <ul><li>Git &amp; GitHub</li><li>Vercel</li><li>Claude Code</li><li>Code splitting</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASE -->
+    <section class="section" id="case" aria-labelledby="case-title">
+      <div class="wrap">
+        <p class="eyebrow reveal">Case</p>
+        <h2 id="case-title" class="reveal">Bunnytech: loja de tecnologia completa</h2>
+        <p class="lead reveal">
+          Loja virtual com identidade dark/neon e um painel para quem vende: produtos, pedidos,
+          estoque e clientes.
+        </p>
+
+        <dl class="stats">
+          <div class="stat reveal" style="--i:0"><dt>Rotas</dt><dd><span class="count" data-to="15">15</span></dd></div>
+          <div class="stat reveal" style="--i:1"><dt>Componentes React</dt><dd><span class="count" data-to="72">72</span></dd></div>
+          <div class="stat reveal" style="--i:2"><dt>Testes automatizados</dt><dd><span class="count" data-to="29">29</span></dd></div>
+          <div class="stat reveal" style="--i:3"><dt>Linhas de TypeScript</dt><dd><span class="count" data-to="7160">7.160</span></dd></div>
+        </dl>
+
+        <div class="case">
+          <article class="case__card reveal" style="--i:0">
+            <h3>Para o cliente</h3>
+            <p>Busca, categorias e filtros salvos na URL, carrinho com barra de frete grátis, checkout com preenchimento de endereço pelo CEP e acompanhamento do pedido por código.</p>
+          </article>
+          <article class="case__card reveal" style="--i:1">
+            <h3>Para quem vende</h3>
+            <p>Dashboard de vendas, cadastro de produtos com upload de imagem, mudança de status de pedidos (cancelar devolve o estoque) e histórico de movimentações.</p>
+          </article>
+          <article class="case__card reveal" style="--i:2">
+            <h3>Decisão técnica que importa</h3>
+            <p>Componentes nunca falam com o banco direto: passam por hooks e serviços. Por isso a troca de localStorage para Supabase não mexeu nas páginas.</p>
+          </article>
+        </div>
+
+        <div class="case__cta reveal">
+          <a class="btn btn--primary" href="https://bunnytech.vercel.app" target="_blank" rel="noopener">Abrir a loja</a>
+          <a class="btn btn--ghost" href="https://github.com/gguicoelho/gguilherme" target="_blank" rel="noopener">Ver o código</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMANDOS -->
+    <section class="section section--alt" id="comandos" aria-labelledby="cmd-title">
+      <div class="wrap two-col">
+        <div class="reveal">
+          <p class="eyebrow">Comandos</p>
+          <h2 id="cmd-title">Meu fluxo antes de publicar</h2>
+          <p>Nada vai para o ar sem passar pelo <code>verify</code>: checagem de tipos, testes e build. O sitemap é gerado sozinho depois do build.</p>
+        </div>
+        <div class="term reveal" style="--i:1" role="img" aria-label="Terminal mostrando os comandos npm run verify, typecheck, testes e build passando">
+          <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>bash</span></div>
+          <pre class="term__body" aria-hidden="true"><code data-type>$ npm run verify
+&gt; tsc -b                      ✓ sem erros de tipo
+&gt; vitest run                  ✓ 29 testes passaram
+&gt; vite build                  ✓ build em dist/
+&gt; generate-sitemap            ✓ sitemap.xml gerado
+$ git push origin main        → deploy na Vercel</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="section contact" id="contato" aria-labelledby="contato-title">
+      <div class="wrap">
+        <h2 id="contato-title" class="reveal">Vamos conversar?</h2>
+        <p class="lead reveal">Estou aberto a oportunidades e projetos freelance.</p>
+        <div class="hero__cta reveal">
+          <a class="btn btn--primary" href="mailto:coelhoguilherme89@gmail.com">Mandar um e-mail</a>
+          <a class="btn btn--ghost" href="https://github.com/gguicoelho" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">© <span id="ano">2026</span> Guilherme Coelho</div>
+  </footer>
+</body>
+</html>
