@@ -7,7 +7,7 @@
 
   // 0. Projetos (mesmos do site da BunnyTech). Para adicionar um, copie um bloco.
   //    cat: site | shop | app · phone: print em moldura de celular · isNew: selo "novo"
-  const IMG = 'https://orcamento-bunnytech.vercel.app/img/';
+  const IMG = 'img/';
   const FEATURED = {
     name: 'Righttime Home Solution', where: 'Geórgia, EUA · site em inglês',
     desc: 'Reformas residenciais e comerciais na Geórgia. Cozinha, banheiro, piso, deck, pintura. Uma página para cada serviço, galeria de obras entregues e um formulário de orçamento que cai direto no e-mail do dono.',
@@ -208,8 +208,11 @@
     overlay.querySelector('.launch__name').textContent = name ? `abrindo ${name}` : 'abrindo';
     overlay.classList.remove('is-on'); void overlay.offsetWidth; overlay.classList.add('is-on');
     setTimeout(() => {
-      const w = window.open(a.href, '_blank', 'noopener');
-      if (!w) location.href = a.href; // navegador bloqueou a aba: abre aqui mesmo
+      // Sem o recurso 'noopener' aqui: com ele o window.open sempre devolve null,
+      // e o fallback abria o site também na aba atual (aba duplicada).
+      const w = window.open(a.href, '_blank');
+      if (w) w.opener = null; // mesma proteção do noopener
+      else location.href = a.href; // só se o navegador bloqueou a nova aba
       overlay.classList.remove('is-on');
       busy = false;
     }, DURATION);
