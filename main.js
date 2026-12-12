@@ -185,4 +185,33 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('main section[id]').forEach((s) => sio.observe(s));
   }
+
+  // 6. Ao clicar num projeto: animação curta da logo BunnyTech e depois abre o site em nova aba.
+  //    Ctrl/Cmd/clique do meio abrem direto. Com reduced-motion, não anima.
+  const LOGO = '<svg viewBox="10 0 81 120" aria-hidden="true"><path class="lp" pathLength="1" fill-rule="evenodd" d="M20 0a10 10 0 0 1 10 10V49.8A34 34 0 1 1 56 110H20A10 10 0 0 1 10 100V10A10 10 0 0 1 20 0Z M56 66a10 10 0 1 0 0 20a10 10 0 1 0 0-20Z"/><rect class="lp lp--ear" pathLength="1" x="38" y="6" width="20" height="48" rx="10" transform="rotate(16 48 54)"/></svg>';
+  const overlay = document.createElement('div');
+  overlay.className = 'launch';
+  overlay.setAttribute('aria-hidden', 'true');
+  overlay.innerHTML = `<div class="launch__logo">${LOGO}</div><p class="launch__name"></p>`;
+  document.body.appendChild(overlay);
+  const DURATION = 700;
+  let busy = false;
+
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('#projetos a[target="_blank"]');
+    if (!a || reduce || busy) return;
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    busy = true;
+    const card = a.closest('.card, .featured');
+    const name = card?.querySelector('h3')?.textContent.replace(/novo$/i, '').trim() ?? '';
+    overlay.querySelector('.launch__name').textContent = name ? `abrindo ${name}` : 'abrindo';
+    overlay.classList.remove('is-on'); void overlay.offsetWidth; overlay.classList.add('is-on');
+    setTimeout(() => {
+      const w = window.open(a.href, '_blank', 'noopener');
+      if (!w) location.href = a.href; // navegador bloqueou a aba: abre aqui mesmo
+      overlay.classList.remove('is-on');
+      busy = false;
+    }, DURATION);
+  });
 })();

@@ -170,3 +170,20 @@ code { font-family: var(--mono); font-size: 0.9em; color: rgb(var(--primary)); }
 .steps b { color: var(--fg); }
 #sobre p { color: var(--muted); }
 #sobre .two-col > div:last-child { align-self: center; }
+
+/* ===== Animação da logo ao abrir projeto ===== */
+.launch { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 18px; background: rgb(7 7 9 / 0.96); backdrop-filter: blur(8px); opacity: 0; visibility: hidden; pointer-events: none; }
+.launch.is-on { visibility: visible; animation: launch-bg 0.7s ease both; }
+.launch__logo { width: 72px; }
+.launch__logo svg { display: block; width: 100%; overflow: visible; }
+.lp { fill: rgb(var(--primary) / 0); stroke: rgb(var(--primary)); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.launch.is-on .launch__logo { animation: launch-pop 0.7s var(--ease) both; }
+.launch.is-on .lp { animation: launch-draw 0.45s ease-out forwards, launch-fill 0.2s 0.35s ease-out forwards; }
+.launch.is-on .lp--ear { animation-delay: 0.1s, 0.4s; }
+.launch__name { margin: 0; font: 0.85rem var(--mono); color: var(--muted); letter-spacing: 0.04em; }
+.launch.is-on .launch__name { animation: rise 0.4s 0.15s var(--ease) both; }
+@keyframes launch-bg { 0% { opacity: 0; } 15%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes launch-pop { 0% { transform: scale(0.6) rotate(-8deg); } 55% { transform: scale(1.08) rotate(2deg); filter: drop-shadow(0 0 0 rgb(var(--primary) / 0)); } 80% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 22px rgb(var(--primary) / 0.7)); } 100% { transform: scale(1.4); opacity: 0; } }
+@keyframes launch-draw { to { stroke-dashoffset: 0; } }
+@keyframes launch-fill { to { fill: rgb(var(--primary)); } }
+@media (prefers-reduced-motion: reduce) { .launch { display: none; } }
