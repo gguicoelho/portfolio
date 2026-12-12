@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Guilherme Coelho · Desenvolvedor Front-end</title>
-  <meta name="description" content="Portfólio de Guilherme Coelho: React, TypeScript e Supabase. Case: Bunnytech, loja completa com painel administrativo." />
-  <meta property="og:title" content="Guilherme Coelho · Desenvolvedor Front-end" />
-  <meta property="og:description" content="React, TypeScript e Supabase. Veja o case Bunnytech." />
+  <title>Guilherme Coelho · Desenvolvedor web em Manaus</title>
+  <meta name="description" content="Guilherme Coelho, desenvolvedor web e fundador da BunnyTech. 13 projetos no ar: sites, lojas e aplicativos para pequenas empresas de Manaus e dos EUA." />
+  <meta property="og:title" content="Guilherme Coelho · Desenvolvedor web" />
+  <meta property="og:description" content="13 projetos no ar para você clicar. Sites, lojas e aplicativos programados à mão." />
+  <meta property="og:image" content="https://orcamento-bunnytech.vercel.app/img/og-pt.jpg" />
   <meta name="theme-color" content="#070709" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070709'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%2300e5ff' text-anchor='middle'%3EGC%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
@@ -21,13 +22,13 @@
       <a class="nav__logo" href="#topo" aria-label="Início">GC<span>.</span></a>
       <nav aria-label="Seções">
         <ul class="nav__links">
-          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#projetos">Projetos</a></li>
           <li><a href="#habilidades">Habilidades</a></li>
-          <li><a href="#case">Case</a></li>
-          <li><a href="#comandos">Comandos</a></li>
-          <li><a href="#contato">Contato</a></li>
+          <li><a href="#processo">Como trabalho</a></li>
+          <li><a href="#sobre">Sobre</a></li>
         </ul>
       </nav>
+      <a class="btn btn--primary btn--sm" href="#contato">Falar comigo</a>
     </div>
   </header>
 
@@ -37,129 +38,117 @@
       <div class="hero__glow" aria-hidden="true"></div>
       <div class="hero__grid" aria-hidden="true"></div>
       <div class="wrap hero__inner">
-        <p class="eyebrow intro" style="--d:0">Desenvolvedor front-end · React &amp; TypeScript</p>
+        <p class="eyebrow intro" style="--d:0">Guilherme Coelho · desenvolvedor web · Manaus</p>
         <h1 id="hero-title" class="hero__title">
-          <span class="intro" style="--d:1">Guilherme Coelho.</span>
-          <span class="intro hero__accent" style="--d:2">Construo produtos web</span>
-          <span class="intro" style="--d:3">que vão para o ar.</span>
+          <span class="intro" style="--d:1">13 projetos no ar.</span>
+          <span class="intro hero__accent" style="--d:2">Clique em qualquer um.</span>
         </h1>
-        <p class="hero__lead intro" style="--d:4">
-          React, TypeScript e Supabase. Do catálogo ao painel administrativo, com testes,
-          acessibilidade e deploy contínuo na Vercel.
+        <p class="hero__lead intro" style="--d:3">
+          Um restaurante no Mercado Adolpho Lisboa, um hospital veterinário 24h, uma reformadora na
+          Geórgia. Sites, lojas e aplicativos que eu programei à mão, pela BunnyTech, o meu estúdio.
         </p>
-        <div class="hero__cta intro" style="--d:5">
-          <a class="btn btn--primary" href="#case">Ver o case Bunnytech</a>
-          <a class="btn btn--ghost" href="https://github.com/gguicoelho" target="_blank" rel="noopener">GitHub</a>
+        <div class="hero__cta intro" style="--d:4">
+          <a class="btn btn--primary" href="#projetos">Ver os projetos</a>
+          <a class="btn btn--ghost" href="https://orcamento-bunnytech.vercel.app/orcamento/" target="_blank" rel="noopener">Quanto custa um site?</a>
+        </div>
+        <dl class="hero__stats intro" style="--d:5">
+          <div><dt>projetos no ar</dt><dd><span class="count" data-to="13">13</span></dd></div>
+          <div><dt>estados</dt><dd><span class="count" data-to="3">3</span></dd></div>
+          <div><dt>países</dt><dd><span class="count" data-to="2">2</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="section" id="projetos" aria-labelledby="proj-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow reveal">Projetos</p>
+            <h2 id="proj-title" class="reveal">Tudo aqui está no ar</h2>
+          </div>
+          <div class="filters reveal" role="group" aria-label="Filtrar projetos">
+            <button type="button" class="is-on" data-f="all" aria-pressed="true">Todos</button>
+            <button type="button" data-f="site" aria-pressed="false">Sites</button>
+            <button type="button" data-f="shop" aria-pressed="false">Lojas</button>
+            <button type="button" data-f="app" aria-pressed="false">Aplicativos</button>
+          </div>
+        </div>
+        <div class="featured" id="featured"></div>
+        <div class="grid" id="grid"></div>
+        <noscript><p>Ative o JavaScript para ver a lista de projetos, ou acesse <a href="https://orcamento-bunnytech.vercel.app/">orcamento-bunnytech.vercel.app</a>.</p></noscript>
+      </div>
+    </section>
+
+    <!-- HABILIDADES + COMANDOS -->
+    <section class="section section--alt" id="habilidades" aria-labelledby="hab-title">
+      <div class="wrap">
+        <p class="eyebrow reveal">Habilidades</p>
+        <h2 id="hab-title" class="reveal">O que eu uso para construir</h2>
+        <div class="skills">
+          <article class="skill reveal" style="--i:0">
+            <h3>Front-end</h3>
+            <ul><li>HTML &amp; CSS à mão</li><li>JavaScript</li><li>React 18</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vite</li></ul>
+          </article>
+          <article class="skill reveal" style="--i:1">
+            <h3>Dados &amp; back-end</h3>
+            <ul><li>Supabase</li><li>PostgreSQL</li><li>Auth</li><li>APIs (ViaCEP, WhatsApp)</li></ul>
+          </article>
+          <article class="skill reveal" style="--i:2">
+            <h3>Qualidade</h3>
+            <ul><li>Vitest</li><li>Testing Library</li><li>Acessibilidade</li><li>SEO técnico</li><li>Sites leves para 4G fraco</li></ul>
+          </article>
+          <article class="skill reveal" style="--i:3">
+            <h3>Fluxo</h3>
+            <ul><li>Git &amp; GitHub</li><li>Vercel</li><li>Claude Code</li><li>PWA offline</li></ul>
+          </article>
+        </div>
+
+        <div class="two-col cmd">
+          <div class="reveal">
+            <h3 class="cmd__title">Meus comandos antes de publicar</h3>
+            <p>Nada vai para o ar sem passar pelo <code>verify</code>: checagem de tipos, testes e build. Depois, um push e a Vercel publica sozinha.</p>
+          </div>
+          <div class="term reveal" style="--i:1" role="img" aria-label="Terminal mostrando npm run verify passando e o deploy na Vercel">
+            <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>bash</span></div>
+            <pre class="term__body" aria-hidden="true"><code data-type>$ npm run verify
+&gt; tsc -b                      ✓ sem erros de tipo
+&gt; vitest run                  ✓ 29 testes passaram
+&gt; vite build                  ✓ build em dist/
+$ git push origin main        → deploy na Vercel</code></pre>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- PROCESSO -->
+    <section class="section" id="processo" aria-labelledby="proc-title">
+      <div class="wrap">
+        <p class="eyebrow reveal">Como trabalho</p>
+        <h2 id="proc-title" class="reveal">Do WhatsApp ao site no ar</h2>
+        <ol class="steps">
+          <li class="reveal" style="--i:0"><span>01</span><div><b>A gente conversa.</b> WhatsApp, e-mail ou chamada de vídeo. Você me conta o que vende e quem compra.</div></li>
+          <li class="reveal" style="--i:1"><span>02</span><div><b>Você recebe um link, não um PDF.</b> A primeira versão já é um site de verdade, que você abre no celular.</div></li>
+          <li class="reveal" style="--i:2"><span>03</span><div><b>Você manda os ajustes.</b> Mensagem resolve. Print com rabisco em cima resolve melhor ainda.</div></li>
+          <li class="reveal" style="--i:3"><span>04</span><div><b>O site vai pro ar</b> no seu domínio. Ainda não tem um? Eu ajudo a escolher e registrar.</div></li>
+        </ol>
+      </div>
+    </section>
+
     <!-- SOBRE -->
-    <section class="section" id="sobre" aria-labelledby="sobre-title">
+    <section class="section section--alt" id="sobre" aria-labelledby="sobre-title">
       <div class="wrap two-col">
         <div class="reveal">
           <p class="eyebrow">Sobre</p>
-          <h2 id="sobre-title">Aprendo construindo coisas reais.</h2>
+          <h2 id="sobre-title">Umas verdades antes de você me chamar</h2>
           <figure class="photo">
             <img src="foto.jpg" width="720" height="960" loading="lazy" decoding="async" alt="Guilherme de roupa preta, à noite, em frente a um prédio iluminado coberto de plantas" />
           </figure>
         </div>
         <div class="reveal" style="--i:1">
-          <p>
-            Em vez de projetos de tutorial, montei uma loja de verdade: a Bunnytech. Ela tem catálogo
-            com busca e filtros, carrinho, checkout com CEP automático, acompanhamento de pedidos e um
-            painel administrativo com controle de estoque.
-          </p>
-          <p>
-            Comecei com os dados no navegador e migrei para Supabase (PostgreSQL + Auth) sem reescrever
-            as páginas, porque separei a camada de dados desde o início. É esse tipo de decisão que eu
-            gosto de tomar.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- HABILIDADES -->
-    <section class="section section--alt" id="habilidades" aria-labelledby="hab-title">
-      <div class="wrap">
-        <p class="eyebrow reveal">Habilidades</p>
-        <h2 id="hab-title" class="reveal">O que eu uso no dia a dia</h2>
-        <div class="skills">
-          <article class="skill reveal" style="--i:0">
-            <h3>Front-end</h3>
-            <ul><li>React 18</li><li>TypeScript (strict)</li><li>Tailwind CSS</li><li>React Router</li><li>Vite</li></ul>
-          </article>
-          <article class="skill reveal" style="--i:1">
-            <h3>Dados &amp; back-end</h3>
-            <ul><li>Supabase</li><li>PostgreSQL</li><li>Supabase Auth</li><li>APIs REST (ViaCEP)</li></ul>
-          </article>
-          <article class="skill reveal" style="--i:2">
-            <h3>Qualidade</h3>
-            <ul><li>Vitest</li><li>Testing Library</li><li>Acessibilidade (ARIA, teclado)</li><li>SEO técnico</li></ul>
-          </article>
-          <article class="skill reveal" style="--i:3">
-            <h3>Fluxo de trabalho</h3>
-            <ul><li>Git &amp; GitHub</li><li>Vercel</li><li>Claude Code</li><li>Code splitting</li></ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- CASE -->
-    <section class="section" id="case" aria-labelledby="case-title">
-      <div class="wrap">
-        <p class="eyebrow reveal">Case</p>
-        <h2 id="case-title" class="reveal">Bunnytech: loja de tecnologia completa</h2>
-        <p class="lead reveal">
-          Loja virtual com identidade dark/neon e um painel para quem vende: produtos, pedidos,
-          estoque e clientes.
-        </p>
-
-        <dl class="stats">
-          <div class="stat reveal" style="--i:0"><dt>Rotas</dt><dd><span class="count" data-to="15">15</span></dd></div>
-          <div class="stat reveal" style="--i:1"><dt>Componentes React</dt><dd><span class="count" data-to="72">72</span></dd></div>
-          <div class="stat reveal" style="--i:2"><dt>Testes automatizados</dt><dd><span class="count" data-to="29">29</span></dd></div>
-          <div class="stat reveal" style="--i:3"><dt>Linhas de TypeScript</dt><dd><span class="count" data-to="7160">7.160</span></dd></div>
-        </dl>
-
-        <div class="case">
-          <article class="case__card reveal" style="--i:0">
-            <h3>Para o cliente</h3>
-            <p>Busca, categorias e filtros salvos na URL, carrinho com barra de frete grátis, checkout com preenchimento de endereço pelo CEP e acompanhamento do pedido por código.</p>
-          </article>
-          <article class="case__card reveal" style="--i:1">
-            <h3>Para quem vende</h3>
-            <p>Dashboard de vendas, cadastro de produtos com upload de imagem, mudança de status de pedidos (cancelar devolve o estoque) e histórico de movimentações.</p>
-          </article>
-          <article class="case__card reveal" style="--i:2">
-            <h3>Decisão técnica que importa</h3>
-            <p>Componentes nunca falam com o banco direto: passam por hooks e serviços. Por isso a troca de localStorage para Supabase não mexeu nas páginas.</p>
-          </article>
-        </div>
-
-        <div class="case__cta reveal">
-          <a class="btn btn--primary" href="https://bunnytech.vercel.app" target="_blank" rel="noopener">Abrir a loja</a>
-          <a class="btn btn--ghost" href="https://github.com/gguicoelho/gguilherme" target="_blank" rel="noopener">Ver o código</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMANDOS -->
-    <section class="section section--alt" id="comandos" aria-labelledby="cmd-title">
-      <div class="wrap two-col">
-        <div class="reveal">
-          <p class="eyebrow">Comandos</p>
-          <h2 id="cmd-title">Meu fluxo antes de publicar</h2>
-          <p>Nada vai para o ar sem passar pelo <code>verify</code>: checagem de tipos, testes e build. O sitemap é gerado sozinho depois do build.</p>
-        </div>
-        <div class="term reveal" style="--i:1" role="img" aria-label="Terminal mostrando os comandos npm run verify, typecheck, testes e build passando">
-          <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>bash</span></div>
-          <pre class="term__body" aria-hidden="true"><code data-type>$ npm run verify
-&gt; tsc -b                      ✓ sem erros de tipo
-&gt; vitest run                  ✓ 29 testes passaram
-&gt; vite build                  ✓ build em dist/
-&gt; generate-sitemap            ✓ sitemap.xml gerado
-$ git push origin main        → deploy na Vercel</code></pre>
+          <p>Sou o Guilherme, e a BunnyTech é o meu estúdio. Não uso Wix nem construtor pronto. Tudo foi programado à mão, e é por isso que abre rápido até num celular simples com sinal fraco.</p>
+          <p>Sou uma pessoa, não uma agência com atendente. Você fala direto com quem escreve o código. Isso é ótimo quando você quer uma mudança rápida, e também quer dizer que eu pego poucos projetos por vez.</p>
+          <p>A Righttime, reformadora da Geórgia, foi meu primeiro cliente nos Estados Unidos. É o único site da lista em inglês.</p>
         </div>
       </div>
     </section>
@@ -168,9 +157,11 @@ $ git push origin main        → deploy na Vercel</code></pre>
     <section class="section contact" id="contato" aria-labelledby="contato-title">
       <div class="wrap">
         <h2 id="contato-title" class="reveal">Vamos conversar?</h2>
-        <p class="lead reveal">Estou aberto a oportunidades e projetos freelance.</p>
+        <p class="lead reveal">Monte o orçamento na calculadora e veja o valor na hora, ou me chama direto.</p>
         <div class="hero__cta reveal">
-          <a class="btn btn--primary" href="mailto:coelhoguilherme89@gmail.com">Mandar um e-mail</a>
+          <a class="btn btn--primary" href="https://orcamento-bunnytech.vercel.app/orcamento/" target="_blank" rel="noopener">Montar orçamento</a>
+          <a class="btn btn--ghost" href="https://wa.me/5592995316755?text=Ol%C3%A1%20Guilherme%2C%20vi%20seu%20portf%C3%B3lio." target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn--ghost" href="mailto:coelhoguilherme89@gmail.com">E-mail</a>
           <a class="btn btn--ghost" href="https://github.com/gguicoelho" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
@@ -178,7 +169,7 @@ $ git push origin main        → deploy na Vercel</code></pre>
   </main>
 
   <footer class="footer">
-    <div class="wrap">© <span id="ano">2026</span> Guilherme Coelho</div>
+    <div class="wrap">© <span id="ano">2026</span> Guilherme Coelho · BunnyTech · Manaus, AM</div>
   </footer>
 </body>
 </html>

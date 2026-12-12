@@ -5,6 +5,90 @@
 
   document.getElementById('ano').textContent = new Date().getFullYear();
 
+  // 0. Projetos (mesmos do site da BunnyTech). Para adicionar um, copie um bloco.
+  //    cat: site | shop | app · phone: print em moldura de celular · isNew: selo "novo"
+  const IMG = 'https://orcamento-bunnytech.vercel.app/img/';
+  const FEATURED = {
+    name: 'Righttime Home Solution', where: 'Geórgia, EUA · site em inglês',
+    desc: 'Reformas residenciais e comerciais na Geórgia. Cozinha, banheiro, piso, deck, pintura. Uma página para cada serviço, galeria de obras entregues e um formulário de orçamento que cai direto no e-mail do dono.',
+    url: 'https://righttime-home-solution.vercel.app/', img: IMG + 'righttime.jpg' };
+  const PROJECTS = [
+    { name: 'Taberna do Chef Procópio', isNew: true, cat: 'site', where: 'Restaurante · Manaus',
+      desc: 'Peixe amazônico dentro do Mercado Adolpho Lisboa. O cliente monta o pedido no site e manda pelo WhatsApp. Um selinho avisa se a cozinha está aberta agora.',
+      url: 'https://taberna-chef-procopio-previa.vercel.app/', img: IMG + 'taberna.jpg' },
+    { name: 'Pátio', isNew: true, cat: 'app', where: 'Revenda de carros · demonstração com dados de exemplo',
+      desc: 'Cada carro do pátio, há quanto tempo está parado, quanto custou com os reparos e o lucro quando vende. E as garantias que estão para vencer.',
+      url: 'https://patio-demo-kohl.vercel.app/', img: IMG + 'patio.jpg' },
+    { name: 'Bunny Diet', isNew: true, cat: 'app', phone: true, where: 'Aplicativo · instala pelo navegador',
+      desc: 'Projeto meu. Calcula a meta de calorias, monta o cardápio da semana com o que já tem na geladeira e faz a lista de compras. Funciona sem internet.',
+      url: 'https://bunny-diet.vercel.app/', img: IMG + 'bunny-diet.jpg' },
+    { name: 'Elo Suprimentos', isNew: true, cat: 'shop', where: 'Limpeza e escritório · Manaus',
+      desc: '169 produtos, do saco de lixo ao papel A4, para escritórios, escolas e condomínios. O comprador escolhe o que precisa e pede orçamento num toque.',
+      url: 'https://elo-suprimentos.vercel.app/', img: IMG + 'elo-suprimentos.jpg' },
+    { name: 'RW Detailer', isNew: true, cat: 'site', where: 'Estética automotiva · Manaus',
+      desc: 'Polimento, vitrificação e higienização interna, só com hora marcada. Por isso o site inteiro leva para um botão: agendar.',
+      url: 'https://rw-detailer-opal.vercel.app/', img: IMG + 'rw-detailer.jpg' },
+    { name: 'Studio Driven Dreams', isNew: true, cat: 'site', where: 'Estética automotiva · Manaus',
+      desc: 'Mesmo ramo da RW, cara totalmente diferente. Escuro e caro, mais perto de site de montadora que de lava-jato.',
+      url: 'https://studio-driven-dreams.vercel.app/', img: IMG + 'studio-driven-dreams.jpg' },
+    { name: 'Pelo Faro Petshop', isNew: true, cat: 'site', where: 'Banho e tosa · Boa Vista',
+      desc: 'Banho, tosa, táxi pet e uma lojinha. O dono do bicho agenda pelo celular sem precisar ligar.',
+      url: 'https://pelo-faro-previa.vercel.app/', img: IMG + 'pelo-faro.jpg' },
+    { name: 'Bunnytech Store', cat: 'shop', where: 'Loja de eletrônicos · React, TypeScript e Supabase',
+      desc: 'Busca, carrinho, checkout e um painel para cadastrar produtos e acompanhar estoque e pedidos. 15 rotas, 72 componentes e 29 testes automatizados.',
+      url: 'https://bunnytech.vercel.app/', img: IMG + 'bunnytech.jpg' },
+    { name: 'Açaí Legal', cat: 'site', where: 'Rede de açaí · 6 lojas em Manaus',
+      desc: 'Seis lojas, seis páginas, cada uma com horário, mapa e link de pedido. O cardápio é um só.',
+      url: 'https://acai-legal.vercel.app/', img: IMG + 'acai-legal.jpg' },
+    { name: 'Unipett', cat: 'site', where: 'Hospital veterinário 24h · Manaus',
+      desc: 'Tem gente que chega às 2 da manhã com o cachorro passando mal, então a emergência fica no topo. Cada serviço tem uma mensagem de agendamento pronta.',
+      url: 'https://unipett-previa.vercel.app/', img: IMG + 'unipett.jpg' },
+    { name: 'GF Odontologia', cat: 'site', where: 'Consultório odontológico · Manaus',
+      desc: 'Um antes e depois arrastável com casos reais, as doutoras, avaliações do Google e agendamento.',
+      url: 'https://gf-odontologia-previa.vercel.app/', img: IMG + 'gf-odontologia.jpg' },
+    { name: 'Amazon Animal Food', cat: 'site', where: 'Distribuidora pet · Manaus',
+      desc: 'Não é para o dono do pet, é para o pet shop que revende. Linhas de produto, marcas exclusivas e tabela de preço sob pedido.',
+      url: 'https://amazon-animal-previa.vercel.app/', img: IMG + 'amazon-animal.jpg' },
+  ];
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const domain = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const shot = (p) => p.phone
+    ? `<a class="frame frame--phone" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Abrir ${esc(p.name)}"><div class="phone"><img src="${esc(p.img)}" alt="" loading="lazy" decoding="async"></div></a>`
+    : `<a class="frame" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Abrir ${esc(p.name)}">
+         <div class="frame__chrome" aria-hidden="true"><i></i><i></i><i></i><u>${esc(domain(p.url))}</u></div>
+         <div class="frame__img"><img src="${esc(p.img)}" alt="" loading="lazy" decoding="async"></div></a>`;
+
+  const featEl = document.getElementById('featured');
+  const gridEl = document.getElementById('grid');
+  if (featEl && gridEl) {
+    const F = FEATURED;
+    featEl.innerHTML = `<div class="reveal">${shot(F)}</div>
+      <div class="reveal" style="--i:1"><p class="eyebrow">Destaque · ${esc(F.where)}</p><h3>${esc(F.name)}</h3>
+      <p>${esc(F.desc)}</p><a class="link" href="${esc(F.url)}" target="_blank" rel="noopener">${esc(domain(F.url))} ↗</a></div>`;
+    gridEl.innerHTML = PROJECTS.map((p, i) => `
+      <article class="card reveal" data-cat="${p.cat}" style="--i:${i % 2}">
+        ${shot(p)}
+        <h3>${esc(p.name)}${p.isNew ? '<span class="tag">novo</span>' : ''}</h3>
+        <p>${esc(p.desc)}</p>
+        <div class="meta">${esc(p.where)} · <a href="${esc(p.url)}" target="_blank" rel="noopener">abrir site ↗</a></div>
+      </article>`).join('');
+
+    const buttons = [...document.querySelectorAll('.filters button')];
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const f = b.dataset.f;
+      buttons.forEach((x) => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
+      featEl.style.display = f === 'all' || f === 'site' ? '' : 'none';
+      let n = 0;
+      gridEl.querySelectorAll('.card').forEach((c) => {
+        const show = f === 'all' || c.dataset.cat === f;
+        c.classList.toggle('is-hidden', !show);
+        c.classList.remove('is-filtering');
+        if (show && !reduce) { c.style.setProperty('--i', n++); void c.offsetWidth; c.classList.add('is-filtering', 'is-visible'); }
+      });
+    }));
+  }
+
   // 1. Revelar elementos ao rolar (uma vez só)
   const reveals = document.querySelectorAll('.reveal');
   if (reduce || !('IntersectionObserver' in window)) {
