@@ -198,13 +198,13 @@
   let busy = false;
 
   document.addEventListener('click', (e) => {
-    const a = e.target.closest('#projetos a[target="_blank"]');
+    const a = e.target.closest('#projetos a[target="_blank"], a[data-name]');
     if (!a || reduce || busy) return;
     if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     busy = true;
     const card = a.closest('.card, .featured');
-    const name = card?.querySelector('h3')?.textContent.replace(/novo$/i, '').trim() ?? '';
+    const name = a.dataset.name ?? card?.querySelector('h3')?.textContent.replace(/novo$/i, '').trim() ?? '';
     overlay.querySelector('.launch__name').textContent = name ? `abrindo ${name}` : 'abrindo';
     overlay.classList.remove('is-on'); void overlay.offsetWidth; overlay.classList.add('is-on');
     setTimeout(() => {
